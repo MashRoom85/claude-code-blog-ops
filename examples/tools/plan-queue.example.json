@@ -1,0 +1,47 @@
+{
+  "_설명": "평일 작업 대기열 예시. daily_pick.py가 status=todo이고 준비 조건을 만족한 작업 중 priority가 가장 작은 것(같으면 위쪽)을 고른다. 아래 작업은 형식 예시다.",
+  "priority_legend": {
+    "0": "P0 사고 대응",
+    "1": "P1 방어",
+    "2": "P2 신규 검색 유입형",
+    "3": "P3 신규 실사용 전문형",
+    "4": "P4 외부 유입",
+    "5": "P5 기존 글 보강",
+    "light": "light=true인 작업(진단만, 글 수정 없음)은 그날의 주 작업과 함께 1개까지 한다"
+  },
+  "ready_legend": {
+    "memo:<키>": "memos/에 그 키의 메모가 -used가 아니고 '답:'이 2개 이상 채워짐",
+    "after:<YYYY-MM-DD>": "그 날짜 이후",
+    "cooldown:<글ID>": "그 글의 마지막 수정 기록 뒤 14일 지남"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "priority": 1,
+      "title": "검색 유입이 줄어든 글 진단",
+      "target": 101,
+      "ready": [],
+      "status": "todo",
+      "light": true,
+      "do": "검색 노출·클릭과 색인 상태를 확인하고 원인을 기록한다. 수정이 필요하면 새 작업으로 등록"
+    },
+    {
+      "id": "T02",
+      "priority": 2,
+      "title": "신규: 도구 설치 방법",
+      "target": "tool-install",
+      "ready": ["memo:tool-install"],
+      "status": "todo",
+      "do": "운영자 메모 답이 채워지면 경쟁 분석 후 작성"
+    },
+    {
+      "id": "T03",
+      "priority": 4,
+      "title": "외부 소개 원고",
+      "target": "outreach/community",
+      "ready": ["after:2026-12-14"],
+      "status": "todo",
+      "do": "원고 파일만 만든다. 게시는 운영자 승인 후"
+    }
+  ]
+}
