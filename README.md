@@ -85,6 +85,7 @@
 ```bash
 cp -r examples/.claude examples/CLAUDE.md examples/tools examples/memos 내-블로그-폴더/
 cd 내-블로그-폴더
+cp tools/plan-queue.example.json tools/plan-queue.json   # 예시 대기열을 실제 이름으로
 python3 tools/daily_pick.py
 ```
 
